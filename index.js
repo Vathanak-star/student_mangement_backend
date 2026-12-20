@@ -3,7 +3,9 @@ const bodyParser = require('body-parser');
 const passport = require('passport');
 
 const authRoutes = require('./routes/auth');
-const customerRoutes = require('./routes/customer');
+const studentRoutes = require('./routes/students');
+const courseRoutes = require('./routes/courses');
+const registrationRoutes = require('./routes/registrations');
 const cors = require('cors');
 
 require('dotenv').config();
@@ -15,11 +17,12 @@ app.use(cors())
 app.use(bodyParser.urlencoded({extended: false}))
 app.use(bodyParser.json());
 
-
 app.use('/api/auth',authRoutes);
-app.use('/api',customerRoutes);
+app.use('/api/students', studentRoutes);
+app.use('/api/courses', courseRoutes);
+app.use('/api/registrations', registrationRoutes);
 app.get('/',(req,res) => {
-    res.send("Customer-point-system")
+    res.send("Student-management-system")
 })
 
 app.listen(process.env.PORT, async () => {
